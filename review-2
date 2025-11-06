@@ -1,0 +1,51 @@
+import React, { useState } from 'react';
+import Header from './components/Header';
+import DonorDashboard from './components/DonorDashboard';
+import RecipientDashboard from './components/RecipientDashboard';
+import LoginPage from './components/LoginPage';
+import SignUpPage from './components/SignUpPage';
+import './App.css';
+
+function App() {
+  const [currentPage, setCurrentPage] = useState('login');
+  const [userRole, setUserRole] = useState(null);
+
+  const handleLogin = (role) => {
+    setUserRole(role);
+    setCurrentPage('dashboard');
+  };
+
+  const renderPage = () => {
+    if (currentPage === 'login') {
+      return <LoginPage setCurrentPage={setCurrentPage} onLogin={handleLogin} />;
+    }
+    if (currentPage === 'signup') {
+      return <SignUpPage setCurrentPage={setCurrentPage} />;
+    }
+    if (currentPage === 'dashboard') {
+      switch (userRole) {
+        case 'donor':
+          return <DonorDashboard />;
+        case 'recipient':
+          return <RecipientDashboard />;
+        case 'admin':
+          return <div className="placeholder-dashboard"><h2>Admin Dashboard (Coming Soon)</h2><p>Manage users and platform content here.</p></div>;
+        case 'analyst':
+          return <div className="placeholder-dashboard"><h2>Data Analyst Dashboard (Coming Soon)</h2><p>View food waste trends and reports here.</p></div>;
+        default:
+          return <div>Please select a user role from the header.</div>;
+      }
+    }
+  };
+
+  return (
+    <div className="app-container">
+      {currentPage === 'dashboard' && <Header setUserRole={setUserRole} />}
+      <main className="main-content">
+        {renderPage()}
+      </main>
+    </div>
+  );
+}
+
+export default App;
